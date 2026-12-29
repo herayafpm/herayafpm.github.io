@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hera — Full-stack Developer | Web, Desktop &amp; Infrastruktur</title>
+  <meta name="description" content="Portofolio Hera (@herayafpm) — full-stack developer yang membangun aplikasi web, desktop, dan infrastruktur. Proyek open source terbaru: HeePOS dan HeemalScan.">
+  <meta name="author" content="Hera">
+  <meta name="theme-color" content="#050b08" id="meta-theme-color">
+  <meta name="color-scheme" content="dark light">
+  <link rel="canonical" href="https://herayafpm.github.io/">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="Hera — Portofolio">
+  <meta property="og:title" content="Hera — Full-stack Developer">
+  <meta property="og:description" content="Membangun aplikasi web, desktop, dan infrastruktur yang berguna. Proyek open source terbaru: HeePOS dan HeemalScan.">
+  <meta property="og:url" content="https://herayafpm.github.io/">
+  <meta property="og:image" content="https://herayafpm.github.io/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hera — Full-stack Developer. Web, desktop, dan infrastruktur.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hera — Full-stack Developer">
+  <meta name="twitter:description" content="Membangun aplikasi web, desktop, dan infrastruktur yang berguna. Proyek open source terbaru: HeePOS dan HeemalScan.">
+  <meta name="twitter:image" content="https://herayafpm.github.io/assets/img/og-image.png">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/avatar.jpg">
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Terapkan tema sebelum render pertama agar tidak berkedip -->
+  <script>
+    (function () {
+      document.documentElement.classList.add('js');
+      try {
+        var stored = localStorage.getItem('hera-theme');
+        var theme = stored || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) { /* abaikan */ }
+    })();
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Hera",
+    "alternateName": "herayafpm",
+    "url": "https://herayafpm.github.io/",
+    "image": "https://herayafpm.github.io/assets/img/avatar.jpg",
+    "jobTitle": "Full-stack Developer",
+    "sameAs": ["https://github.com/herayafpm"],
+    "knowsAbout": ["Web Development", "Desktop Applications", "Linux Infrastructure", "PHP", "TypeScript", "Go", "C#", "Rust", "React"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+  <!-- Latar dekoratif -->
+  <div class="bg-decor" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+    <span class="grid-overlay"></span>
+  </div>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header" id="site-header">
+    <nav class="nav container" aria-label="Navigasi utama">
+      <a href="#beranda" class="brand" aria-label="Hera — kembali ke beranda">
+        <span class="brand-mark" aria-hidden="true">H</span>
+        <span class="brand-text">hera<span class="brand-suffix">.dev</span></span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#proyek" class="nav-link">Proyek</a></li>
+        <li><a href="#keahlian" class="nav-link">Keahlian</a></li>
+        <li><a href="#github" class="nav-link">GitHub</a></li>
+        <li><a href="#kontak" class="nav-link">Kontak</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Ganti tema terang atau gelap" title="Ganti tema">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a class="icon-btn nav-gh" href="https://github.com/herayafpm" target="_blank" rel="noopener" aria-label="Profil GitHub herayafpm" title="GitHub">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="nav-links" aria-expanded="false">
+          <span class="nav-toggle-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="beranda">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal"><span class="pulse" aria-hidden="true"></span> Open source sejak 2019</p>
+          <h1 class="hero-title reveal">
+            Halo, saya <span class="grad-text">Hera</span>.<br>
+            Membangun perangkat lunak yang <span class="grad-text">berguna</span>.
+          </h1>
+          <p class="lead reveal">
+            Full-stack developer yang merancang aplikasi web, desktop, dan infrastruktur — dari kasir offline untuk minimarket hingga platform keamanan server. Semuanya terbuka untuk dipelajari di GitHub.
+          </p>
+          <div class="hero-cta reveal">
+            <a class="btn btn-primary" href="#proyek">
+              Lihat proyek
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/herayafpm" target="_blank" rel="noopener">
+              GitHub saya
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+          </div>
+          <dl class="hero-stats reveal">
+            <div class="stat">
+              <dd><span data-count="59" data-stat="repos">59</span></dd>
+              <dt>Repositori publik</dt>
+            </div>
+            <div class="stat">
+              <dd data-stat="followers">2</dd>
+              <dt>Followers</dt>
+            </div>
+            <div class="stat">
+              <dd><span data-count="7">7</span>+</dd>
+              <dt>Tahun berkarya</dt>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="terminal">
+            <div class="terminal-bar">
+              <span class="terminal-dots"><i></i><i></i><i></i></span>
+              <span class="terminal-title">hera@github — zsh</span>
+            </div>
+            <div class="terminal-body">
+              <p class="t-line"><span class="t-prompt">$</span> <span class="t-cmd">whoami</span></p>
+              <p class="t-line t-out">hera <span class="t-dim">·</span> full-stack developer</p>
+              <p class="t-line"><span class="t-prompt">$</span> <span class="t-cmd">cat fokus.txt</span></p>
+              <p class="t-line t-out">web <span class="t-dim">·</span> desktop <span class="t-dim">·</span> infrastruktur</p>
+              <p class="t-line"><span class="t-prompt">$</span> <span class="t-cmd">ls proyek/</span></p>
+              <p class="t-line t-out t-accent">heepos/&nbsp;&nbsp;heemalscan/</p>
+              <p class="t-line"><span class="t-prompt">$</span> <span class="t-cursor"></span></p>
+            </div>
+          </div>
+
+          <div class="float-card float-profile">
+            <img src="assets/img/avatar.jpg" alt="" width="48" height="48" class="float-avatar">
+            <div class="float-profile-text">
+              <strong>Hera</strong>
+              <span>@herayafpm</span>
+            </div>
+            <span class="float-status" title="Aktif di GitHub"></span>
+          </div>
+
+          <div class="float-card float-stack">
+            <span class="float-stack-label">Sedang dibangun</span>
+            <span class="float-stack-value">HeePOS · HeemalScan</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pita teknologi -->
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <div class="ticker-group">
+            <span>PHP</span><span>Laravel</span><span>CodeIgniter 4</span><span>React</span><span>TypeScript</span><span>Inertia.js</span><span>Go</span><span>Rust</span><span>C# / .NET</span><span>Python</span><span>Flutter</span><span>PostgreSQL</span><span>Docker</span><span>Linux</span>
+          </div>
+          <div class="ticker-group">
+            <span>PHP</span><span>Laravel</span><span>CodeIgniter 4</span><span>React</span><span>TypeScript</span><span>Inertia.js</span><span>Go</span><span>Rust</span><span>C# / .NET</span><span>Python</span><span>Flutter</span><span>PostgreSQL</span><span>Docker</span><span>Linux</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Proyek ===== -->
+    <section class="section" id="proyek">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-tag">01 — Proyek unggulan</span>
+          <h2>Karya yang <span class="grad-text">baru saja dibuka</span></h2>
+          <p>Dua proyek open source terbaru yang paling menggambarkan cara saya bekerja: menyelesaikan masalah nyata, dari toko kelontong sampai ruang kontrol server.</p>
+        </header>
+
+        <div class="projects">
+          <!-- HeePOS -->
+          <article class="project reveal" aria-labelledby="proj-heepos">
+            <div class="project-media project-media--lime">
+              <div class="browser">
+                <div class="browser-bar">
+                  <span class="browser-dots"><i></i><i></i><i></i></span>
+                  <span class="browser-url">HeePOS — Kasir</span>
+                </div>
+                <div class="browser-view browser-view--wide">
+                  <img src="assets/img/projects/heepos.png" alt="Tangkapan layar halaman kasir HeePOS: daftar barang, ringkasan transaksi Rp 30.000, dan tombol Bayar." width="1584" height="901" loading="lazy" decoding="async">
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-tags">
+                <span class="tag tag-lime">Baru open source</span>
+                <span class="tag">Aplikasi desktop</span>
+                <span class="tag">POS offline</span>
+              </div>
+              <h3 id="proj-heepos"><span class="project-num">01</span>HeePOS</h3>
+              <p>Aplikasi kasir (POS) offline untuk minimarket di Windows. Transaksi, stok, pembelian, kasbon, dan laporan tetap berjalan tanpa internet — beberapa PC kasir pun bisa disinkronkan lewat jaringan lokal.</p>
+              <ul class="feature-list">
+                <li>Berjalan penuh tanpa internet; data tersimpan lokal di komputer toko.</li>
+                <li>Database terenkripsi SQLCipher (AES-256) dengan backup otomatis terenkripsi.</li>
+                <li>Mode host + terminal untuk beberapa PC kasir lewat LAN, tetap bisa berjualan saat offline.</li>
+              </ul>
+              <ul class="tech-list" aria-label="Teknologi yang digunakan">
+                <li>C#</li><li>.NET 10</li><li>WPF</li><li>SQLite</li>
+              </ul>
+              <div class="project-links">
+                <a class="link-arrow" href="https://github.com/herayafpm/heepos" target="_blank" rel="noopener">
+                  Lihat repositori
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                </a>
+                <a class="link-arrow link-arrow--muted" href="https://github.com/herayafpm/heepos/releases" target="_blank" rel="noopener">
+                  Unduh rilis
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- HeemalScan -->
+          <article class="project project--reverse reveal" aria-labelledby="proj-heemalscan">
+            <div class="project-media project-media--emerald">
+              <div class="browser">
+                <div class="browser-bar">
+                  <span class="browser-dots"><i></i><i></i><i></i></span>
+                  <span class="browser-url">HeemalScan — Ringkasan</span>
+                </div>
+                <div class="browser-view">
+                  <img src="assets/img/projects/heemalscan.png" alt="Tangkapan layar dasbor HeemalScan: status koneksi layanan, pemindaian, karantina per target, dan daftar menu keamanan." width="1440" height="1000" loading="lazy" decoding="async">
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-tags">
+                <span class="tag tag-emerald">Baru open source</span>
+                <span class="tag">Keamanan</span>
+                <span class="tag">Self-hosted</span>
+              </div>
+              <h3 id="proj-heemalscan"><span class="project-num">02</span>HeemalScan</h3>
+              <p>Platform keamanan self-hosted untuk memindai file dan direktori proyek, memantau server Linux, mengkarantina malware, serta mengelola kerentanan dari deteksi hingga perbaikan — tanpa mengirim kode ke pihak ketiga.</p>
+              <ul class="feature-list">
+                <li>Agen Linux native dengan koneksi keluar mTLS, spool SQLite, dan isolasi worker berlapis.</li>
+                <li>Deteksi berlapis: heuristik, rahasia (secret), arsip, katalog hash, dan aturan lintas baris.</li>
+                <li>Inventaris dependensi, pencocokan advisory, rencana remediasi, dan karantina yang dapat dipulihkan.</li>
+              </ul>
+              <ul class="tech-list" aria-label="Teknologi yang digunakan">
+                <li>Go</li><li>React</li><li>TypeScript</li><li>PostgreSQL</li><li>Linux</li>
+              </ul>
+              <div class="project-links">
+                <a class="link-arrow" href="https://github.com/herayafpm/heemalscan" target="_blank" rel="noopener">
+                  Lihat repositori
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                </a>
+                <a class="link-arrow link-arrow--muted" href="https://herayafpm.github.io/heemalscan/" target="_blank" rel="noopener">
+                  Kunjungi situs proyek
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+        <!-- Repositori lainnya (diisi langsung dari GitHub API) -->
+        <div class="repos-block" id="repositori">
+          <div class="repos-head reveal">
+            <div>
+              <h3>Eksplorasi lainnya</h3>
+              <p>Repositori publik yang terakhir diperbarui — diambil langsung dari GitHub.</p>
+            </div>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/herayafpm?tab=repositories" target="_blank" rel="noopener">
+              Semua repositori
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+          </div>
+          <div class="repo-grid" id="repo-grid" aria-live="polite">
+            <!-- Tampilan awal (tanpa JavaScript); akan diganti data terbaru dari API -->
+            <article class="repo-card">
+              <h4 class="repo-name"><a href="https://github.com/herayafpm/resto-app" target="_blank" rel="noopener">resto-app</a></h4>
+              <p class="repo-desc">Aplikasi restoran berbasis PHP.</p>
+              <div class="repo-meta"><span class="repo-lang"><i style="--lang-color:#4F5D95"></i>PHP</span><span class="repo-stars">★ 2</span></div>
+            </article>
+            <article class="repo-card">
+              <h4 class="repo-name"><a href="https://github.com/herayafpm/vaccination-rest-api" target="_blank" rel="noopener">vaccination-rest-api</a></h4>
+              <div class="repo-meta"><span class="repo-lang"><i style="--lang-color:#4F5D95"></i>PHP</span></div>
+            </article>
+            <article class="repo-card">
+              <h4 class="repo-name"><a href="https://github.com/herayafpm/absensi-laravel" target="_blank" rel="noopener">absensi-laravel</a></h4>
+              <div class="repo-meta"><span class="repo-lang"><i style="--lang-color:#3178c6"></i>TypeScript</span></div>
+            </article>
+            <article class="repo-card">
+              <h4 class="repo-name"><a href="https://github.com/herayafpm/belajar-vue" target="_blank" rel="noopener">belajar-vue</a></h4>
+              <div class="repo-meta"><span class="repo-lang"><i style="--lang-color:#41b883"></i>Vue</span></div>
+            </article>
+            <article class="repo-card">
+              <h4 class="repo-name"><a href="https://github.com/herayafpm/buku-tamu-undangan" target="_blank" rel="noopener">buku-tamu-undangan</a></h4>
+              <div class="repo-meta"><span class="repo-lang"><i style="--lang-color:#f1e05a"></i>JavaScript</span></div>
+            </article>
+            <article class="repo-card">
+              <h4 class="repo-name"><a href="https://github.com/herayafpm/knn-flask" target="_blank" rel="noopener">knn-flask</a></h4>
+              <div class="repo-meta"><span class="repo-lang"><i style="--lang-color:#3572A5"></i>Python</span></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Keahlian ===== -->
+    <section class="section section--alt" id="keahlian">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-tag">02 — Keahlian</span>
+          <h2>Alat yang saya pakai <span class="grad-text">sehari-hari</span></h2>
+          <p>Dari backend PHP sampai agen sistem berbahasa Go dan Rust — dipilih sesuai kebutuhan, bukan demi tren.</p>
+        </header>
+
+        <div class="skills-grid">
+          <article class="skill-card skill-card--a reveal">
+            <div class="skill-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9-3 3 3 3M16 9l3 3-3 3M13.5 6l-3 12"/></svg>
+              </span>
+              <h3>Backend &amp; Bahasa</h3>
+            </div>
+            <p>Membangun API, layanan, dan aplikasi server yang rapi serta mudah dirawat.</p>
+            <ul class="chips">
+              <li>PHP</li><li>Laravel</li><li>CodeIgniter 4</li><li>Node.js</li><li>Go</li><li>C#</li><li>Rust</li><li>Python</li>
+            </ul>
+          </article>
+
+          <article class="skill-card skill-card--b reveal">
+            <div class="skill-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M7 12h4M7 15h6"/><path d="M8 21h8"/></svg>
+              </span>
+              <h3>Frontend</h3>
+            </div>
+            <p>Antarmuka yang responsif, cepat, dan nyaman dipakai di layar kecil maupun besar.</p>
+            <ul class="chips">
+              <li>React</li><li>TypeScript</li><li>JavaScript</li><li>Vue</li><li>Svelte</li><li>Inertia.js</li><li>Tailwind CSS</li><li>Vite</li>
+            </ul>
+          </article>
+
+          <article class="skill-card skill-card--c reveal">
+            <div class="skill-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 9h4M7 12h7"/></svg>
+              </span>
+              <h3>Desktop &amp; Mobile</h3>
+            </div>
+            <p>Aplikasi native untuk kasir di Windows hingga aplikasi Android dan Flutter.</p>
+            <ul class="chips">
+              <li>C# / .NET 10</li><li>WPF</li><li>Flutter</li><li>Dart</li><li>Java</li><li>SQLite / SQLCipher</li>
+            </ul>
+          </article>
+
+          <article class="skill-card skill-card--d reveal">
+            <div class="skill-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></svg>
+              </span>
+              <h3>Infrastruktur &amp; Data</h3>
+            </div>
+            <p>Menyiapkan server, basis data, dan alur rilis yang aman serta bisa diulang.</p>
+            <ul class="chips">
+              <li>Linux</li><li>Docker</li><li>PostgreSQL</li><li>MySQL</li><li>Redis</li><li>REST API</li><li>Git</li><li>GitHub Actions</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="principles">
+          <article class="principle reveal">
+            <span class="principle-num">A</span>
+            <div>
+              <h3>Local-first</h3>
+              <p>Sebisa mungkin data dan fungsi inti tetap jalan tanpa internet — seperti cara HeePOS bekerja di toko.</p>
+            </div>
+          </article>
+          <article class="principle reveal">
+            <span class="principle-num">B</span>
+            <div>
+              <h3>Aman sejak desain</h3>
+              <p>Enkripsi, hak akses berlapis, dan jejak audit menjadi bagian awal perancangan, bukan tambahan belakangan.</p>
+            </div>
+          </article>
+          <article class="principle reveal">
+            <span class="principle-num">C</span>
+            <div>
+              <h3>Bisa dipelajari</h3>
+              <p>Dokumentasi berbahasa Indonesia, panduan pengguna, dan riwayat perubahan ikut dijaga bersama kode.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GitHub ===== -->
+    <section class="section" id="github">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-tag">03 — Aktivitas GitHub</span>
+          <h2>Terbuka untuk <span class="grad-text">dilihat &amp; dicoba</span></h2>
+          <p>Angka di bawah diambil langsung dari profil GitHub <a class="inline-link" href="https://github.com/herayafpm" target="_blank" rel="noopener">@herayafpm</a> setiap halaman dibuka.</p>
+        </header>
+
+        <div class="github-grid">
+          <article class="gh-card gh-profile reveal">
+            <div class="gh-head">
+              <div class="gh-avatar-wrap">
+                <img src="assets/img/avatar.jpg" alt="Foto profil Hera di GitHub" width="76" height="76" loading="lazy">
+              </div>
+              <div>
+                <h3>Hera</h3>
+                <a class="gh-handle" href="https://github.com/herayafpm" target="_blank" rel="noopener">@herayafpm</a>
+                <p class="gh-meta" data-gh="joined">Bergabung sejak April 2019</p>
+              </div>
+            </div>
+            <dl class="gh-stats">
+              <div><dd data-gh="repos">59</dd><dt>Repositori</dt></div>
+              <div><dd data-gh="followers">2</dd><dt>Followers</dt></div>
+              <div><dd data-gh="following">3</dd><dt>Mengikuti</dt></div>
+              <div><dd data-gh="stars">—</dd><dt>Bintang</dt></div>
+            </dl>
+            <a class="btn btn-primary btn-block" href="https://github.com/herayafpm" target="_blank" rel="noopener">
+              Kunjungi profil GitHub
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+          </article>
+
+          <article class="gh-card gh-langs reveal">
+            <div class="gh-langs-head">
+              <h3>Komposisi bahasa</h3>
+              <span class="gh-langs-note">Repositori publik non-fork</span>
+            </div>
+            <div class="lang-bar" id="lang-bar" role="img" aria-label="Komposisi bahasa pemrograman repositori publik Hera">
+              <span style="width:29%;background:#4F5D95"></span>
+              <span style="width:24%;background:#00B4AB"></span>
+              <span style="width:16%;background:#b07219"></span>
+              <span style="width:10%;background:#f1e05a"></span>
+              <span style="width:6%;background:#3572A5"></span>
+              <span style="width:6%;background:#e34c26"></span>
+              <span style="width:9%;background:#64748b"></span>
+            </div>
+            <ul class="lang-legend" id="lang-legend">
+              <li><i style="--lang-color:#4F5D95"></i><span>PHP</span><b>29%</b></li>
+              <li><i style="--lang-color:#00B4AB"></i><span>Dart</span><b>24%</b></li>
+              <li><i style="--lang-color:#b07219"></i><span>Java</span><b>16%</b></li>
+              <li><i style="--lang-color:#f1e05a"></i><span>JavaScript</span><b>10%</b></li>
+              <li><i style="--lang-color:#3572A5"></i><span>Python</span><b>6%</b></li>
+              <li><i style="--lang-color:#e34c26"></i><span>HTML</span><b>6%</b></li>
+              <li><i style="--lang-color:#64748b"></i><span>Lainnya</span><b>9%</b></li>
+            </ul>
+            <p class="gh-updated" id="gh-updated">Data diperbarui langsung dari GitHub API.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Kontak ===== -->
+    <section class="section section--contact" id="kontak">
+      <div class="container">
+        <div class="cta reveal">
+          <span class="cta-glow" aria-hidden="true"></span>
+          <span class="section-tag">04 — Kontak</span>
+          <h2>Punya ide? <span class="grad-text">Mari ngobrol.</span></h2>
+          <p>Terbuka untuk kolaborasi open source, diskusi teknis, atau sekadar bertukar pikiran. Jalur tercepat adalah lewat GitHub.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="https://github.com/herayafpm" target="_blank" rel="noopener">
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              github.com/herayafpm
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand"><span class="brand-mark brand-mark--sm" aria-hidden="true">H</span> <span>&copy; <span id="year">2026</span> Hera</span></p>
+      <p class="footer-note">Dibangun dengan HTML, CSS &amp; JavaScript murni · GitHub Pages</p>
+      <a class="footer-top" href="#beranda">
+        Kembali ke atas
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

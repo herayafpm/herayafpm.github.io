@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 — Halaman tidak ditemukan | Hera</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --bg: #050b08; --text: #eef6f1; --muted: #94ad9f; --accent: #4ade80;
+      --grad: linear-gradient(120deg, #bef264, #4ade80 48%, #22c55e);
+      --border: rgba(148, 190, 168, 0.2);
+      color-scheme: dark;
+    }
+    @media (prefers-color-scheme: light) {
+      :root { --bg: #f4f8f4; --text: #08150e; --muted: #4d6357; --accent: #15803d; --grad: linear-gradient(120deg, #15803d, #16a34a 50%, #0f766e); --border: rgba(12, 45, 28, 0.14); color-scheme: light; }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh; display: grid; place-items: center; padding: 24px;
+      font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text); text-align: center;
+    }
+    main { max-width: 520px; }
+    .code {
+      font-size: clamp(6rem, 24vw, 10rem); font-weight: 800; line-height: 1; letter-spacing: -0.05em;
+      background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    h1 { margin-top: 8px; font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 800; letter-spacing: -0.03em; }
+    p { margin-top: 12px; color: var(--muted); line-height: 1.7; }
+    a.btn {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 28px; padding: 13px 24px;
+      border-radius: 999px; background: var(--grad); color: #03160a; font-weight: 700; text-decoration: none;
+      box-shadow: 0 14px 34px -14px rgba(74, 222, 128, 0.6);
+    }
+    @media (prefers-color-scheme: light) { a.btn { color: #ffffff; } }
+    a.btn:hover { filter: brightness(1.06); }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="code" aria-hidden="true">404</p>
+    <h1>Halaman ini tidak ada di daftar proyek.</h1>
+    <p>Tautannya mungkin salah ketik, sudah dipindahkan, atau memang belum pernah dibuat. Mari kembali ke beranda.</p>
+    <a class="btn" href="/">Kembali ke beranda</a>
+  </main>
+</body>
+</html>
