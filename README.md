@@ -2,7 +2,7 @@
 
 Situs portofolio pribadi **Hera** — dibangun dengan HTML, CSS, dan JavaScript murni, tanpa framework, tanpa proses build, dan tanpa dependensi eksternal (font ikut di-hosting sendiri). Dipublikasikan lewat **GitHub Pages** di <https://herayafpm.github.io/>.
 
-Tema warna **hijau** (versi gelap dan terang), dengan dua proyek unggulan yang baru open source: **HeePOS** dan **HeemalScan**.
+Tema **hijau sage yang lembut** (versi gelap dan terang) tanpa gradien mencolok, dengan dua proyek unggulan yang baru open source: **HeePOS** dan **HeemalScan**.
 
 ## Fitur
 

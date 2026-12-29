@@ -145,7 +145,7 @@
   var USER = 'herayafpm';
   var API = 'https://api.github.com';
   var FEATURED = { heepos: true, heemalscan: true };
-  var SKIP = { herayafpm: true, raydragneel: true };
+  var SKIP = { herayafpm: true, raydragneel: true, 'herayafpm.github.io': true };
   var CACHE_KEY = 'hera-gh-cache-v1';
   var CACHE_TTL = 10 * 60 * 1000; // 10 menit per sesi
 
