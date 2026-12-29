@@ -28,8 +28,9 @@ herayafpm.github.io/
     ├── js/main.js              # Menu, reveal, count-up, integrasi GitHub API
     ├── fonts/                  # Plus Jakarta Sans & JetBrains Mono (subset latin, OFL)
     └── img/
-        ├── avatar.jpg
-        ├── favicon.svg
+        ├── avatar.jpg          # Foto profil (dipakai di hero, kartu GitHub, dan dasar ikon web)
+        ├── favicon.png         # Ikon web 64×64 dari foto profil
+        ├── apple-touch-icon.png
         ├── og-image.png
         └── projects/           # Tangkapan layar HeePOS & HeemalScan
 ```
