@@ -1132,7 +1132,8 @@ button { font: inherit; color: inherit; }
   line-height: 1.75;
   color: var(--muted);
 }
-.cta .hero-cta { justify-content: center; margin-top: 30px; }
+.cta .hero-cta { justify-content: center; margin-top: 30px; gap: 12px; }
+.cta .btn-ghost { background: rgba(255, 255, 255, 0.74); }
 
 /* ---------- Footer ---------- */
 .site-footer { border-top: 1px solid var(--border); padding: 26px 0; }
@@ -1141,11 +1142,28 @@ button { font: inherit; color: inherit; }
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px 24px;
+  gap: 14px 24px;
   font-size: 0.84rem;
   color: var(--muted);
 }
+.footer-left { display: flex; flex-direction: column; gap: 5px; }
+.footer-right { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 20px; }
 .footer-brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; color: var(--text); }
+.footer-social { display: flex; align-items: center; gap: 8px; }
+.footer-social-link {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
+}
+.footer-social-link:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-1px); background: #ffffff; }
+.footer-social-link .icon { width: 17px; height: 17px; }
 .footer-top {
   display: inline-flex;
   align-items: center;
@@ -1248,6 +1266,12 @@ button { font: inherit; color: inherit; }
   .gh-head h3 { font-size: 1.25rem; }
   .cta { border-radius: 26px; }
   .footer-inner { justify-content: center; text-align: center; }
+  .footer-left { align-items: center; }
+  .footer-right { justify-content: center; }
+}
+
+@media (max-width: 350px) {
+  .nav-actions .nav-social { display: none; }
 }
 
 @media (max-width: 520px) {

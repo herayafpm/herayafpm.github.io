@@ -10,6 +10,7 @@ Tema **hijau sage yang lembut dengan latar terang** (selalu terang, tanpa mode g
 - **Responsif** — diuji dari lebar 320 px sampai 1920 px, termasuk menu navigasi seluler.
 - **Data GitHub langsung** — jumlah repositori, followers, bintang, komposisi bahasa, dan daftar repositori terbaru diambil dari GitHub REST API publik saat halaman dibuka (di-cache 10 menit per sesi; bila API gagal, halaman tetap tampil dengan data bawaan).
 - **Animasi halus** — reveal saat digulir, angka berjalan, terminal di hero, pita teknologi berjalan; semuanya menghormati `prefers-reduced-motion`.
+- **Sosial media** — GitHub ([@herayafpm](https://github.com/herayafpm)), YouTube ([@herayafitra](https://www.youtube.com/@herayafitra)), dan Instagram ([@herayafpm](https://www.instagram.com/herayafpm/)) tampil di header, bagian kontak, footer, dan data terstruktur JSON-LD.
 - **SEO & berbagi sosial** — meta Open Graph/Twitter, gambar `assets/img/og-image.png` (1200×630), JSON-LD, `sitemap.xml`, `robots.txt`, serta halaman `404.html`.
 - **Aksesibilitas** — tautan "lewati ke konten", atribut ARIA pada navigasi dan tombol, fokus keyboard yang jelas, dan kontras warna yang terjaga.
 
@@ -51,6 +52,7 @@ python -m http.server 8000
 | Proyek unggulan (judul, deskripsi, fitur, tautan, gambar) | `index.html` → `<section class="section" id="proyek">` |
 | Keahlian & prinsip kerja | `index.html` → `<section class="section section--alt" id="keahlian">` |
 | Teks kontak | `index.html` → `<section class="section section--contact" id="kontak">` |
+| Link YouTube / Instagram / GitHub | cari `youtube.com/@herayafitra`, `instagram.com/herayafpm`, atau `github.com/herayafpm` di `index.html` (header, kontak, footer, JSON-LD) |
 | Warna, font, jarak, animasi | `assets/css/style.css` → blok `:root` |
 | Repositori yang dikecualikan dari daftar "Eksplorasi lainnya" | `assets/js/main.js` → `FEATURED` dan `SKIP` |
 | Jumlah repositori yang ditampilkan | `assets/js/main.js` → `.slice(0, 6)` pada `renderRepos` |
