@@ -2,11 +2,11 @@
 
 Situs portofolio pribadi **Hera** — dibangun dengan HTML, CSS, dan JavaScript murni, tanpa framework, tanpa proses build, dan tanpa dependensi eksternal (font ikut di-hosting sendiri). Dipublikasikan lewat **GitHub Pages** di <https://herayafpm.github.io/>.
 
-Tema **hijau sage yang lembut** (versi gelap dan terang) tanpa gradien mencolok, dengan dua proyek unggulan yang baru open source: **HeePOS** dan **HeemalScan**.
+Tema **hijau sage yang lembut dengan latar terang** (selalu terang, tanpa mode gelap) dan tanpa gradien mencolok, dengan dua proyek unggulan yang baru open source: **HeePOS** dan **HeemalScan**.
 
 ## Fitur
 
-- **Tema gelap & terang** — mengikuti preferensi sistem, bisa diganti manual lewat tombol tema (tersimpan di `localStorage`).
+- **Tema hijau terang** — satu tema terang yang konsisten untuk semua pengunjung (tidak mengikuti mode gelap perangkat, tidak ada tombol ganti tema).
 - **Responsif** — diuji dari lebar 320 px sampai 1920 px, termasuk menu navigasi seluler.
 - **Data GitHub langsung** — jumlah repositori, followers, bintang, komposisi bahasa, dan daftar repositori terbaru diambil dari GitHub REST API publik saat halaman dibuka (di-cache 10 menit per sesi; bila API gagal, halaman tetap tampil dengan data bawaan).
 - **Animasi halus** — reveal saat digulir, angka berjalan, terminal di hero, pita teknologi berjalan; semuanya menghormati `prefers-reduced-motion`.
@@ -24,7 +24,7 @@ herayafpm.github.io/
 ├── .nojekyll                   # Menonaktifkan pemrosesan Jekyll
 └── assets/
     ├── css/style.css           # Gaya, token warna, animasi, responsif
-    ├── js/main.js              # Tema, menu, reveal, count-up, integrasi GitHub API
+    ├── js/main.js              # Menu, reveal, count-up, integrasi GitHub API
     ├── fonts/                  # Plus Jakarta Sans & JetBrains Mono (subset latin, OFL)
     └── img/
         ├── avatar.jpg
@@ -51,7 +51,7 @@ python -m http.server 8000
 | Proyek unggulan (judul, deskripsi, fitur, tautan, gambar) | `index.html` → `<section class="section" id="proyek">` |
 | Keahlian & prinsip kerja | `index.html` → `<section class="section section--alt" id="keahlian">` |
 | Teks kontak | `index.html` → `<section class="section section--contact" id="kontak">` |
-| Warna, font, jarak, animasi | `assets/css/style.css` → blok `:root` (gelap) dan `[data-theme="light"]` (terang) |
+| Warna, font, jarak, animasi | `assets/css/style.css` → blok `:root` |
 | Repositori yang dikecualikan dari daftar "Eksplorasi lainnya" | `assets/js/main.js` → `FEATURED` dan `SKIP` |
 | Jumlah repositori yang ditampilkan | `assets/js/main.js` → `.slice(0, 6)` pada `renderRepos` |
 | Warna bahasa pemrograman | `assets/js/main.js` → `LANG_COLORS` |

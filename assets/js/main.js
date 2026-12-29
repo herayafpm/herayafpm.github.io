@@ -5,7 +5,6 @@
 (function () {
   'use strict';
 
-  var doc = document.documentElement;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
   var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
@@ -13,27 +12,6 @@
   /* ---------- Tahun di footer ---------- */
   var yearEl = $('#year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-
-  /* ---------- Tema terang / gelap ---------- */
-  var themeToggle = $('#theme-toggle');
-  var metaTheme = $('#meta-theme-color');
-  function syncThemeMeta() {
-    if (metaTheme) metaTheme.setAttribute('content', doc.dataset.theme === 'light' ? '#f5f7f5' : '#0a0f0d');
-    if (themeToggle) {
-      var isLight = doc.dataset.theme === 'light';
-      themeToggle.setAttribute('aria-label', isLight ? 'Aktifkan tema gelap' : 'Aktifkan tema terang');
-      themeToggle.setAttribute('title', isLight ? 'Aktifkan tema gelap' : 'Aktifkan tema terang');
-    }
-  }
-  syncThemeMeta();
-  if (themeToggle) {
-    themeToggle.addEventListener('click', function () {
-      var next = doc.dataset.theme === 'light' ? 'dark' : 'light';
-      doc.dataset.theme = next;
-      try { localStorage.setItem('hera-theme', next); } catch (e) { /* abaikan */ }
-      syncThemeMeta();
-    });
-  }
 
   /* ---------- Header saat digulir ---------- */
   var header = $('#site-header');
