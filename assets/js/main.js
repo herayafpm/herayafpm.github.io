@@ -18,7 +18,7 @@
   var themeToggle = $('#theme-toggle');
   var metaTheme = $('#meta-theme-color');
   function syncThemeMeta() {
-    if (metaTheme) metaTheme.setAttribute('content', doc.dataset.theme === 'light' ? '#f4f8f4' : '#050b08');
+    if (metaTheme) metaTheme.setAttribute('content', doc.dataset.theme === 'light' ? '#f5f7f5' : '#0a0f0d');
     if (themeToggle) {
       var isLight = doc.dataset.theme === 'light';
       themeToggle.setAttribute('aria-label', isLight ? 'Aktifkan tema gelap' : 'Aktifkan tema terang');
