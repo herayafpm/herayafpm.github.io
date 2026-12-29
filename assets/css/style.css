@@ -211,7 +211,6 @@ button { font: inherit; color: inherit; }
 }
 .btn-ghost:hover { transform: translateY(-1px); border-color: var(--accent); color: var(--accent); }
 .btn-ghost:hover .icon { transform: translate(1px, -1px); }
-.btn-sm { padding: 10px 16px; font-size: 0.86rem; }
 .btn-block { width: 100%; }
 .btn:active { transform: translateY(0) scale(0.985); }
 
@@ -282,7 +281,6 @@ button { font: inherit; color: inherit; }
   letter-spacing: -0.02em;
 }
 .brand-mark--sm { width: 26px; height: 26px; border-radius: 8px; font-size: 0.78rem; }
-.brand-suffix { color: var(--accent); font-family: var(--font-mono); font-weight: 500; font-size: 0.86em; margin-left: 1px; }
 
 .nav-links {
   display: flex;
@@ -343,39 +341,6 @@ button { font: inherit; color: inherit; }
   align-items: center;
   gap: clamp(32px, 5vw, 64px);
   padding-bottom: clamp(56px, 8vw, 96px);
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 7px 15px 7px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text);
-}
-.pulse {
-  position: relative;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-  flex: none;
-}
-.pulse::after {
-  content: "";
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  border: 1.5px solid var(--accent);
-  opacity: 0.6;
-  animation: ping 3s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
 .hero-title {
@@ -785,98 +750,6 @@ button { font: inherit; color: inherit; }
 .link-arrow--muted { color: var(--text); }
 .link-arrow--muted:hover { color: var(--accent); }
 
-/* Repositori lainnya */
-.repos-block {
-  margin-top: clamp(64px, 8vw, 104px);
-  padding-top: clamp(32px, 4vw, 48px);
-  border-top: 1px solid var(--border);
-}
-.repos-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px 24px;
-}
-.repos-head h3 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); font-weight: 700; letter-spacing: -0.025em; }
-.repos-head p { margin-top: 6px; color: var(--muted); font-size: 0.95rem; }
-.repo-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 28px;
-}
-.repo-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-  min-height: 124px;
-  padding: 20px 20px 17px;
-  border-radius: 18px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
-}
-.repo-card:hover { transform: translateY(-3px); border-color: var(--border-strong); box-shadow: var(--card-shadow); }
-.repo-name {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 0.93rem;
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: -0.01em;
-}
-.repo-name::before {
-  content: "";
-  width: 16px;
-  height: 16px;
-  flex: none;
-  background: currentColor;
-  opacity: 0.55;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20'/%3E%3Cpath d='M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20'/%3E%3Cpath d='M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z'/%3E%3C/svg%3E") center / contain no-repeat;
-}
-.repo-name a { color: var(--text); text-decoration: none; transition: color 0.2s ease; }
-.repo-name a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
-.repo-card:hover .repo-name a { color: var(--accent); }
-.repo-desc {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  color: var(--muted);
-  font-size: 0.86rem;
-  line-height: 1.6;
-}
-.repo-meta {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px 14px;
-  margin-top: auto;
-  padding-top: 4px;
-  font-family: var(--font-mono);
-  font-size: 0.73rem;
-  color: var(--muted);
-}
-.repo-lang { display: inline-flex; align-items: center; gap: 6px; }
-.repo-lang i { width: 10px; height: 10px; border-radius: 50%; background: var(--lang-color, #8b949e); flex: none; }
-.repo-stars { color: #8a6d2f; }
-.repo-updated { margin-left: auto; color: var(--faint); }
-.repos-status {
-  grid-column: 1 / -1;
-  padding: 14px 18px;
-  border-radius: 14px;
-  border: 1px dashed var(--border-strong);
-  color: var(--muted);
-  font-size: 0.86rem;
-}
-
 /* ---------- Keahlian ---------- */
 .skills-grid {
   display: grid;
@@ -1177,10 +1050,6 @@ button { font: inherit; color: inherit; }
 .footer-top .icon { width: 15px; height: 15px; }
 
 /* ---------- Keyframes ---------- */
-@keyframes ping {
-  0% { transform: scale(0.6); opacity: 0.9; }
-  75%, 100% { transform: scale(2); opacity: 0; }
-}
 @keyframes blink {
   0%, 55% { opacity: 1; }
   56%, 100% { opacity: 0; }
@@ -1205,7 +1074,6 @@ button { font: inherit; color: inherit; }
   .hero-visual { max-width: 640px; width: 100%; margin-inline: auto; }
   .github-grid { grid-template-columns: 1fr; }
   .principles { grid-template-columns: 1fr; }
-  .repo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 900px) {
@@ -1249,8 +1117,6 @@ button { font: inherit; color: inherit; }
 @media (max-width: 680px) {
   .container { width: min(var(--container), 100% - 36px); }
   .skills-grid { grid-template-columns: 1fr; }
-  .repo-grid { grid-template-columns: 1fr; }
-  .repo-card { min-height: 0; }
   .terminal { transform: none; }
   .hero-visual { padding: 22px 2px 26px; }
   .terminal-body { padding: 18px 16px 20px; font-size: 0.76rem; line-height: 1.9; }
@@ -1278,7 +1144,6 @@ button { font: inherit; color: inherit; }
   .browser-url { margin-right: 28px; }
   .project-body h3 { gap: 10px; }
   .hero-stats { gap: 20px 26px; }
-  .brand-suffix { display: none; }
 }
 
 /* ---------- Hormati preferensi pengguna ---------- */

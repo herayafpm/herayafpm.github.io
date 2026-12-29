@@ -122,8 +122,6 @@
      ====================================================================== */
   var USER = 'herayafpm';
   var API = 'https://api.github.com';
-  var FEATURED = { heepos: true, heemalscan: true };
-  var SKIP = { herayafpm: true, raydragneel: true, 'herayafpm.github.io': true };
   var CACHE_KEY = 'hera-gh-cache-v1';
   var CACHE_TTL = 10 * 60 * 1000; // 10 menit per sesi
 
@@ -138,7 +136,6 @@
   };
 
   var fmtNumber = new Intl.NumberFormat('id-ID');
-  var fmtMonthYear = new Intl.DateTimeFormat('id-ID', { month: 'short', year: 'numeric' });
   var fmtLongMonthYear = new Intl.DateTimeFormat('id-ID', { month: 'long', year: 'numeric' });
   var fmtDateTime = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 
@@ -148,14 +145,9 @@
 
   function slimRepo(r) {
     return {
-      name: String(r.name || ''),
-      url: String(r.html_url || ''),
-      description: r.description ? String(r.description) : '',
       language: r.language ? String(r.language) : '',
       stars: Number(r.stargazers_count) || 0,
-      pushedAt: r.pushed_at || '',
       fork: !!r.fork,
-      archived: !!r.archived,
       owner: r.owner && r.owner.login ? String(r.owner.login) : ''
     };
   }
@@ -235,84 +227,6 @@
     $$(selector).forEach(function (el) { el.textContent = text; });
   }
 
-  /* --- Daftar repositori yang terakhir diperbarui --- */
-  function renderRepos(own) {
-    var grid = $('#repo-grid');
-    if (!grid) return;
-
-    var candidates = own.filter(function (r) {
-      var key = r.name.toLowerCase();
-      return !FEATURED[key] && !SKIP[key] && !r.archived;
-    }).sort(function (a, b) {
-      return new Date(b.pushedAt).getTime() - new Date(a.pushedAt).getTime();
-    }).slice(0, 6);
-
-    grid.textContent = '';
-
-    if (!candidates.length) {
-      var empty = document.createElement('p');
-      empty.className = 'repos-status';
-      empty.textContent = 'Belum ada repositori publik lain untuk ditampilkan.';
-      grid.appendChild(empty);
-      return;
-    }
-
-    var frag = document.createDocumentFragment();
-    candidates.forEach(function (repo) {
-      var card = document.createElement('article');
-      card.className = 'repo-card';
-
-      var heading = document.createElement('h4');
-      heading.className = 'repo-name';
-      var link = document.createElement('a');
-      link.href = repo.url;
-      link.target = '_blank';
-      link.rel = 'noopener';
-      link.textContent = repo.name;
-      heading.appendChild(link);
-      card.appendChild(heading);
-
-      if (repo.description) {
-        var desc = document.createElement('p');
-        desc.className = 'repo-desc';
-        desc.textContent = repo.description;
-        card.appendChild(desc);
-      }
-
-      var meta = document.createElement('div');
-      meta.className = 'repo-meta';
-
-      if (repo.language) {
-        var lang = document.createElement('span');
-        lang.className = 'repo-lang';
-        var dot = document.createElement('i');
-        dot.style.setProperty('--lang-color', langColor(repo.language));
-        lang.appendChild(dot);
-        lang.appendChild(document.createTextNode(repo.language));
-        meta.appendChild(lang);
-      }
-
-      if (repo.stars > 0) {
-        var stars = document.createElement('span');
-        stars.className = 'repo-stars';
-        stars.textContent = '★ ' + fmtNumber.format(repo.stars);
-        meta.appendChild(stars);
-      }
-
-      if (repo.pushedAt) {
-        var updated = document.createElement('span');
-        updated.className = 'repo-updated';
-        updated.textContent = 'Diperbarui ' + fmtMonthYear.format(new Date(repo.pushedAt));
-        meta.appendChild(updated);
-      }
-
-      card.appendChild(meta);
-      frag.appendChild(card);
-    });
-
-    grid.appendChild(frag);
-  }
-
   /* --- Komposisi bahasa repositori publik --- */
   function renderLanguages(own) {
     var bar = $('#lang-bar');
@@ -384,7 +298,6 @@
   function applyGitHubData(data) {
     var own = ownPublicRepos(data.repos);
     renderStats(data.user, own);
-    renderRepos(own);
     renderLanguages(own);
     var stamp = new Date(data.savedAt || Date.now());
     setText('#gh-updated', 'Data GitHub terakhir diambil ' + fmtDateTime.format(stamp) + ' · sumber: GitHub API publik');
