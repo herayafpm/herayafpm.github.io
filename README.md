@@ -74,4 +74,5 @@ Tanpa langkah build apa pun — apa yang ada di repositori itulah yang tampil.
 
 - Kode halaman ini bebas digunakan kembali sebagai referensi.
 - Font: [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) dan [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono), keduanya berlisensi SIL Open Font License 1.1.
+- Ikon teknologi (PHP, Laravel, React, Go, Docker, dan lainnya) berasal dari [Simple Icons](https://simpleicons.org) (CC0 1.0) serta beberapa ikon garis buatan sendiri (WPF, REST API). Merek dagang masing-masing teknologi tetap milik pemiliknya.
 - Tangkapan layar HeePOS (MIT) dan HeemalScan (Apache 2.0) berasal dari repositori publik masing-masing.
